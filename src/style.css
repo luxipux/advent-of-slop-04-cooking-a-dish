@@ -1,0 +1,272 @@
+:root {
+  --cream: #f6ecd6;
+  --red: #b8232f;
+  --green: #0f3b2d;
+  --gold: #e2ab2f;
+  --ink: #2a1a12;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #2c180c;
+  color: var(--cream);
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+#app {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  max-width: 560px;
+  margin: 0 auto;
+  background: #3b2213;
+}
+
+.top {
+  padding: 34px 10px 0;
+  background: var(--green);
+}
+
+.top::after {
+  content: '';
+  display: block;
+  height: 22px;
+  margin: 8px -10px 0;
+  background: var(--strip) repeat-x center / auto 22px, #f6ecd6;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font: 700 1.3rem/1.1 var(--serif);
+  color: var(--cream);
+}
+
+h1 em {
+  color: var(--gold);
+}
+
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+button {
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--cream);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--cream);
+  font: 700 1rem/1.15 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dishes button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border-color: rgba(246, 236, 214, 0.3);
+  background: rgba(0, 0, 0, 0.22);
+  font: 700 0.95rem/1.1 var(--serif);
+}
+
+.dishes button small {
+  font: 500 0.7rem/1 var(--sans);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.dishes button[aria-current] {
+  background: var(--red);
+  border-color: var(--gold);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 10px 0;
+}
+
+.steprow {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.stepnum {
+  color: var(--gold);
+  font: 700 0.8rem var(--sans);
+  white-space: nowrap;
+}
+
+.steptitle {
+  font: 700 1.15rem/1.2 var(--serif);
+}
+
+.bar {
+  height: 6px;
+  margin: 6px 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.2s;
+}
+
+.scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hint {
+  min-height: 2.6em;
+  margin: 0 0 6px;
+  font: 600 0.95rem/1.3 var(--sans);
+  color: #f3dfb8;
+}
+
+.babcia {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 10px 8px;
+}
+
+.face {
+  flex: none;
+  width: 62px;
+  height: 62px;
+}
+
+.face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bubble {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 3.3em;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 1rem/1.35 var(--serif);
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  margin-top: -8px;
+  border: 8px solid transparent;
+  border-left: 0;
+  border-right-color: var(--cream);
+}
+
+.bubble.pop {
+  animation: pop 0.35s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+}
+
+.mute {
+  flex: none;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.actions {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.actions button {
+  flex: 1 1 auto;
+}
+
+.actions button.primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble.pop {
+    animation: none;
+  }
+}
