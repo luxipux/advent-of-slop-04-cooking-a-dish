@@ -68,7 +68,7 @@ interface PierogOpts {
 }
 
 /** A small finished pieróg: a half-moon with a crimped edge. */
-function pierog(g: G, x: number, y: number, r: number, rot: number, o: PierogOpts): void {
+export function pierog(g: G, x: number, y: number, r: number, rot: number, o: PierogOpts): void {
   g.save();
   g.translate(x, y);
   g.rotate(rot);
@@ -452,7 +452,7 @@ function cut(s: State): Step {
   };
   return {
     title: 'Cut circles with a glass',
-    hint: 'Tap the dough to press the glass. Six circles, close together',
+    hint: 'Tap the dough to press the glass. Cut six circles',
     tip: 'A glass, upside down — that is all you need. Press close together, no waste!',
     down(p) {
       ghost = p;
@@ -914,7 +914,7 @@ function boil(s: State): Step {
   const liquid = (): RGB => mix(water, mix(FILL[s.filling].base, [230, 225, 210], 0.4), cloud);
   return {
     title: 'Boil until they float',
-    hint: 'Light the burner. When it boils, tap pierogi to drop them in; tap floating ones to scoop',
+    hint: 'Light the fire. At the boil tap pierogi in; tap floaters out',
     tip: 'Big pot, salted water, a rolling boil. In they go, and when they float — one minute, then out!',
     down(p) {
       if (boiled && temp >= 85) {

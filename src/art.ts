@@ -124,25 +124,6 @@ export function drawPot(g: G, o: PotOpts): void {
   g.beginPath();
   g.ellipse(cx, by + ry * 0.45, rx * 0.95, ry * 0.65, 0, 0, Math.PI * 2);
   g.stroke();
-  if (o.heat > 0.02) {
-    const n = 11;
-    for (let i = 0; i < n; i++) {
-      const a = Math.PI * (0.08 + (0.84 * i) / (n - 1));
-      const fx = cx + Math.cos(a) * rx * 0.62;
-      const fy = by + ry * 0.35 + Math.sin(a) * ry * 0.35;
-      const fh = o.heat * 26 * (0.75 + 0.25 * Math.sin(o.t * 17 + i * 2.3));
-      const grad = g.createLinearGradient(fx, fy, fx, fy - fh);
-      grad.addColorStop(0, 'rgba(70,120,255,0.95)');
-      grad.addColorStop(0.6, `rgba(120,170,255,${0.6})`);
-      grad.addColorStop(1, `rgba(255,170,60,${0.4 * o.heat})`);
-      g.fillStyle = grad;
-      g.beginPath();
-      g.moveTo(fx - 6, fy);
-      g.quadraticCurveTo(fx - 4, fy - fh * 0.6, fx, fy - fh);
-      g.quadraticCurveTo(fx + 4, fy - fh * 0.6, fx + 6, fy);
-      g.fill();
-    }
-  }
   g.restore();
 
   // body
@@ -173,6 +154,28 @@ export function drawPot(g: G, o: PotOpts): void {
       const squash = Math.sqrt(1 - u * u);
       g.beginPath();
       g.ellipse(px, py, 5 * squash + 1, 5, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  g.restore();
+  // flames licking up around the bottom
+  g.save();
+  if (o.heat > 0.02) {
+    const n = 11;
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI * (0.08 + (0.84 * i) / (n - 1));
+      const fx = cx + Math.cos(a) * rx * 0.9;
+      const fy = by + Math.sin(a) * ry * 0.94 + 8;
+      const fh = o.heat * 30 * (0.75 + 0.25 * Math.sin(o.t * 17 + i * 2.3));
+      const grad = g.createLinearGradient(fx, fy, fx, fy - fh);
+      grad.addColorStop(0, 'rgba(70,120,255,0.95)');
+      grad.addColorStop(0.6, `rgba(120,170,255,${0.6})`);
+      grad.addColorStop(1, `rgba(255,170,60,${0.4 * o.heat})`);
+      g.fillStyle = grad;
+      g.beginPath();
+      g.moveTo(fx - 6, fy);
+      g.quadraticCurveTo(fx - 4, fy - fh * 0.6, fx, fy - fh);
+      g.quadraticCurveTo(fx + 4, fy - fh * 0.6, fx + 6, fy);
       g.fill();
     }
   }

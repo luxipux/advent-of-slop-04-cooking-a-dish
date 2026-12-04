@@ -13,7 +13,10 @@ if (app === null) throw new Error('Missing #app in index.html');
 
 app.innerHTML = `
   <header class="top">
-    <h1>Grandma's <em>Wigilia</em> Kitchen</h1>
+    <div class="titlerow">
+      <h1>Grandma's <em>Wigilia</em> Kitchen</h1>
+      <button class="mute" type="button" aria-pressed="false"></button>
+    </div>
     <nav class="dishes" aria-label="Choose a dish"></nav>
   </header>
   <section class="stage" aria-label="Kitchen">
@@ -29,7 +32,6 @@ app.innerHTML = `
     <p class="bubble" aria-live="polite"></p>
   </section>
   <footer class="controls">
-    <button class="mute" type="button" aria-pressed="false"></button>
     <div class="actions"></div>
   </footer>`;
 
@@ -155,7 +157,7 @@ function startStep(i: number): void {
   stepTitle.textContent = step.title;
   hint.textContent = step.hint === '' ? ' ' : `👆 ${step.hint}`;
   canvas.setAttribute('aria-label', `${step.title}. ${step.hint}`);
-  host.say(step.tip, step.tipMood ?? 'smile');
+  if (step.tip) host.say(step.tip, step.tipMood ?? 'smile');
   renderActions();
 }
 
